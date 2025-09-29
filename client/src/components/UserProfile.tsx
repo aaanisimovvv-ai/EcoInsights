@@ -125,13 +125,13 @@ export default function UserProfile() {
         <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
           <Avatar className="w-24 h-24">
             <AvatarImage src="" alt="User" />
-            <AvatarFallback className="text-2xl bg-primary/10 text-primary">JD</AvatarFallback>
+            <AvatarFallback className="text-2xl bg-primary/10 text-primary">ЕА</AvatarFallback>
           </Avatar>
           
           <div className="flex-1">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
               <div>
-                <h1 className="text-2xl font-bold mb-1" data-testid="text-username">Jane Doe</h1>
+                <h1 className="text-2xl font-bold mb-1" data-testid="text-username">Елена Анисимова</h1>
                 <p className="text-muted-foreground">Tree Enthusiast • Joined March 2024</p>
               </div>
               
@@ -152,12 +152,12 @@ export default function UserProfile() {
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-medium">Level {mockUserStats.level}</span>
                 <span className="text-sm text-muted-foreground" data-testid="text-xp-progress">
-                  {mockUserStats.currentXP} / {mockUserStats.nextLevelXP} XP
+                  {mockUserStats.currentXP.toLocaleString('ru-RU')} / {mockUserStats.nextLevelXP.toLocaleString('ru-RU')} очков
                 </span>
               </div>
               <Progress value={progressPercent} className="h-2" />
               <p className="text-xs text-muted-foreground mt-1">
-                {mockUserStats.nextLevelXP - mockUserStats.currentXP} XP to next level
+                {(mockUserStats.nextLevelXP - mockUserStats.currentXP).toLocaleString('ru-RU')} очков до следующего уровня
               </p>
             </div>
           </div>

@@ -142,11 +142,11 @@ export default function AppSidebar({ isAdmin = false }: AppSidebarProps) {
         <div className="flex items-center gap-3">
           <Avatar className="w-8 h-8">
             <AvatarImage src="" alt="User" />
-            <AvatarFallback className="text-xs bg-sidebar-accent text-sidebar-accent-foreground">JD</AvatarFallback>
+            <AvatarFallback className="text-xs bg-sidebar-accent text-sidebar-accent-foreground">ЕА</AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium truncate">Jane Doe</p>
-            <p className="text-xs text-sidebar-foreground/70 truncate">Уровень 12 • 2,850 XP</p>
+            <p className="text-sm font-medium truncate">Елена Анисимова</p>
+            <p className="text-xs text-sidebar-foreground/70 truncate">Уровень 12 • 2 850 очков</p>
           </div>
         </div>
       </SidebarFooter>
