@@ -3,47 +3,52 @@ import { Card } from "@/components/ui/card";
 import { Camera, Map, Trophy, Leaf, Search, Shield } from "lucide-react";
 import heroImage from "@assets/stock_images/moscow_park_with_tre_62b9cfc3.jpg";
 
-export default function HeroSection() {
+// Основной hero-блок с фото
+export function HeroMain() {
   return (
-    <div className="relative">
-      {/* Hero Background */}
-      <div className="relative h-[500px] overflow-hidden rounded-lg">
-        <img 
-          src={heroImage} 
-          alt="Московский парк с деревьями"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30" />
-        
-        {/* Hero Content */}
-        <div className="absolute inset-0 flex items-center justify-center text-center text-white">
-          <div className="max-w-2xl px-4">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4" data-testid="text-hero-title">
-              Помогите городу стать зеленее
-            </h1>
-            <p className="text-lg md:text-xl mb-8 text-white/90" data-testid="text-hero-subtitle">
-              Загружайте фото деревьев, получайте советы ИИ и участвуйте в эко-челленджах
-            </p>
-            
-            {/* Primary CTAs */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-primary hover:bg-tree-forest" data-testid="button-upload-photo">
-                <Camera className="w-5 h-5 mr-2" />
-                Загрузить фото дерева
-              </Button>
-              <Button size="lg" variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20" data-testid="button-open-map">
-                <Map className="w-5 h-5 mr-2" />
-                Открыть карту
-              </Button>
-              <Button size="lg" variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20" data-testid="button-join-challenges">
-                <Trophy className="w-5 h-5 mr-2" />
-                Присоединиться к челленджам
-              </Button>
-            </div>
+    <div className="relative h-[500px] overflow-hidden rounded-lg">
+      <img 
+        src={heroImage} 
+        alt="Московский парк с деревьями"
+        className="w-full h-full object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30" />
+      
+      {/* Hero Content */}
+      <div className="absolute inset-0 flex items-center justify-center text-center text-white">
+        <div className="max-w-2xl px-4">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4" data-testid="text-hero-title">
+            Помогите городу стать зеленее
+          </h1>
+          <p className="text-lg md:text-xl mb-8 text-white/90" data-testid="text-hero-subtitle">
+            Загружайте фото деревьев, получайте советы ИИ и участвуйте в эко-челленджах
+          </p>
+          
+          {/* Primary CTAs */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button size="lg" className="bg-primary hover:bg-tree-forest" data-testid="button-upload-photo">
+              <Camera className="w-5 h-5 mr-2" />
+              Загрузить фото дерева
+            </Button>
+            <Button size="lg" variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20" data-testid="button-open-map">
+              <Map className="w-5 h-5 mr-2" />
+              Открыть карту
+            </Button>
+            <Button size="lg" variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20" data-testid="button-join-challenges">
+              <Trophy className="w-5 h-5 mr-2" />
+              Присоединиться к челленджам
+            </Button>
           </div>
         </div>
       </div>
+    </div>
+  );
+}
 
+// Остальные секции героя
+export function HeroFeatures() {
+  return (
+    <div>
       {/* Feature Cards */}
       <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card className="p-6 hover-elevate" data-testid="card-feature-ai">
@@ -112,6 +117,16 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+// Обратная совместимость - оригинальный компонент как композиция
+export default function HeroSection() {
+  return (
+    <div className="relative space-y-8">
+      <HeroMain />
+      <HeroFeatures />
     </div>
   );
 }

@@ -1,12 +1,13 @@
-import HeroSection from "@/components/HeroSection";
+import { HeroMain, HeroFeatures } from "@/components/HeroSection";
 import HomepageChat from "@/components/HomepageChat";
 
 export default function Home() {
   return (
     <div className="space-y-8">
-      <HeroSection />
+      {/* Основной hero блок с фото */}
+      <HeroMain />
       
-      {/* TreeLLM Chat Section */}
+      {/* TreeLLM Chat Section - сразу после главного блока */}
       <div className="max-w-6xl mx-auto px-4">
         <div className="text-center mb-8">
           <h2 className="text-3xl font-bold mb-4" data-testid="text-chat-section-title">
@@ -19,6 +20,9 @@ export default function Home() {
         </div>
         <HomepageChat />
       </div>
+      
+      {/* Карточки функций и "Как это работает" */}
+      <HeroFeatures />
     </div>
   );
 }
