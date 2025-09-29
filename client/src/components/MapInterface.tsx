@@ -60,7 +60,7 @@ export default function MapInterface() {
         <div className="relative">
           <Search className="absolute left-3 top-1/2 transform -y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
-            placeholder="Search address..."
+            placeholder="Поиск адреса..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10 bg-white/95 backdrop-blur-sm"
@@ -73,7 +73,7 @@ export default function MapInterface() {
       <Card className="absolute top-4 right-4 p-4 bg-white/95 backdrop-blur-sm w-64" data-testid="card-map-filters">
         <div className="flex items-center gap-2 mb-4">
           <Filter className="w-4 h-4" />
-          <span className="font-semibold">Layers</span>
+          <span className="font-semibold">Слои</span>
         </div>
         
         <div className="space-y-3">
@@ -84,7 +84,7 @@ export default function MapInterface() {
               onCheckedChange={() => handleFilterChange('trees')}
               data-testid="checkbox-filter-trees"
             />
-            <label htmlFor="trees" className="text-sm">Trees</label>
+            <label htmlFor="trees" className="text-sm">Деревья</label>
             <Badge variant="outline" className="ml-auto">42</Badge>
           </div>
           
@@ -95,7 +95,7 @@ export default function MapInterface() {
               onCheckedChange={() => handleFilterChange('problems')}
               data-testid="checkbox-filter-problems"
             />
-            <label htmlFor="problems" className="text-sm">Problem Areas</label>
+            <label htmlFor="problems" className="text-sm">Проблемные зоны</label>
             <Badge variant="outline" className="ml-auto">8</Badge>
           </div>
           
@@ -106,7 +106,7 @@ export default function MapInterface() {
               onCheckedChange={() => handleFilterChange('recommendations')}
               data-testid="checkbox-filter-recommendations"
             />
-            <label htmlFor="recommendations" className="text-sm">Planting Zones</label>
+            <label htmlFor="recommendations" className="text-sm">Зоны посадки</label>
             <Badge variant="outline" className="ml-auto">15</Badge>
           </div>
           
@@ -117,7 +117,7 @@ export default function MapInterface() {
               onCheckedChange={() => handleFilterChange('airQuality')}
               data-testid="checkbox-filter-air-quality"
             />
-            <label htmlFor="airQuality" className="text-sm">Air Quality</label>
+            <label htmlFor="airQuality" className="text-sm">Качество воздуха</label>
           </div>
         </div>
       </Card>
@@ -127,15 +127,15 @@ export default function MapInterface() {
         <div className="flex items-center gap-4 text-sm">
           <div className="flex items-center gap-1">
             <div className="w-3 h-3 rounded-full bg-tree-healthy"></div>
-            <span>Healthy</span>
+            <span>Здоровые</span>
           </div>
           <div className="flex items-center gap-1">
             <div className="w-3 h-3 rounded-full bg-tree-warning"></div>
-            <span>Needs Care</span>
+            <span>Нуждаются в уходе</span>
           </div>
           <div className="flex items-center gap-1">
             <div className="w-3 h-3 rounded-full bg-tree-danger"></div>
-            <span>Critical</span>
+            <span>Критические</span>
           </div>
         </div>
       </Card>

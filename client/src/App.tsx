@@ -54,7 +54,7 @@ function App() {
                   <SidebarTrigger data-testid="button-sidebar-toggle" />
                   <div className="hidden md:block">
                     <h1 className="text-lg font-semibold text-foreground">TreeLLM</h1>
-                    <p className="text-sm text-muted-foreground">Urban Tree Monitoring Portal</p>
+                    <p className="text-sm text-muted-foreground">Портал мониторинга городских деревьев</p>
                   </div>
                 </div>
                 <ThemeToggle />

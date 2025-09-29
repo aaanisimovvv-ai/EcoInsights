@@ -80,18 +80,18 @@ export default function ChallengesPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold mb-2">Eco Challenges</h1>
-          <p className="text-muted-foreground">Join community challenges and earn badges for environmental contributions</p>
+          <h1 className="text-2xl font-bold mb-2">Эко-челленджи</h1>
+          <p className="text-muted-foreground">Присоединяйтесь к общественным вызовам и зарабатывайте значки за экологический вклад</p>
         </div>
         
         <div className="flex items-center gap-4">
           <Badge variant="outline" className="bg-tree-warning/10 text-tree-warning">
             <Trophy className="w-3 h-3 mr-1" />
-            3 Active
+            3 Активных
           </Badge>
           <Badge variant="outline" className="bg-tree-info/10 text-tree-info">
             <Users className="w-3 h-3 mr-1" />
-            1,326 Participants
+            1,326 Участников
           </Badge>
         </div>
       </div>
@@ -102,7 +102,7 @@ export default function ChallengesPage() {
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
-              placeholder="Search challenges..."
+              placeholder="Поиск челленджей..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-10"

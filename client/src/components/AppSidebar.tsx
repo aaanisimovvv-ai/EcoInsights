@@ -18,33 +18,33 @@ import treeIcon from "@assets/generated_images/Tree_icon_illustration_abb50386.p
 // Navigation items for regular users
 const userNavItems = [
   {
-    title: "Home",
+    title: "Главная",
     url: "/",
     icon: Home,
   },
   {
-    title: "Map",
+    title: "Карта",
     url: "/map",
     icon: Map,
   },
   {
-    title: "Analyze Photo",
+    title: "Анализ фото",
     url: "/upload",
     icon: Camera,
   },
   {
-    title: "Challenges",
+    title: "Челленджи",
     url: "/challenges",
     icon: Trophy,
     badge: "3" // Active challenges count
   },
   {
-    title: "TreeLLM Chat",
+    title: "Чат TreeLLM",
     url: "/chat",
     icon: MessageCircle,
   },
   {
-    title: "Profile",
+    title: "Профиль",
     url: "/profile",
     icon: User,
   },
@@ -53,13 +53,13 @@ const userNavItems = [
 // Admin-only navigation items
 const adminNavItems = [
   {
-    title: "Moderation",
+    title: "Модерация",
     url: "/admin/moderation",
     icon: Shield,
     badge: "12" // Pending items count
   },
   {
-    title: "Settings",
+    title: "Настройки",
     url: "/admin/settings",
     icon: Settings,
   },
@@ -79,14 +79,14 @@ export default function AppSidebar({ isAdmin = false }: AppSidebarProps) {
           </div>
           <div>
             <h2 className="text-lg font-bold text-sidebar-primary">TreeLLM</h2>
-            <p className="text-xs text-sidebar-foreground/70">Urban Forest Portal</p>
+            <p className="text-xs text-sidebar-foreground/70">Портал городского леса</p>
           </div>
         </div>
       </SidebarHeader>
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Navigation</SidebarGroupLabel>
+          <SidebarGroupLabel>Навигация</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {userNavItems.map((item) => (
@@ -112,7 +112,7 @@ export default function AppSidebar({ isAdmin = false }: AppSidebarProps) {
 
         {isAdmin && (
           <SidebarGroup>
-            <SidebarGroupLabel>Administration</SidebarGroupLabel>
+            <SidebarGroupLabel>Администрирование</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {adminNavItems.map((item) => (
@@ -146,7 +146,7 @@ export default function AppSidebar({ isAdmin = false }: AppSidebarProps) {
           </Avatar>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium truncate">Jane Doe</p>
-            <p className="text-xs text-sidebar-foreground/70 truncate">Level 12 • 2,850 XP</p>
+            <p className="text-xs text-sidebar-foreground/70 truncate">Уровень 12 • 2,850 XP</p>
           </div>
         </div>
       </SidebarFooter>

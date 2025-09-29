@@ -4,9 +4,9 @@ export default function MapPage() {
   return (
     <div className="h-full">
       <div className="mb-4">
-        <h1 className="text-2xl font-bold mb-2">Interactive Map</h1>
+        <h1 className="text-2xl font-bold mb-2">Интерактивная карта</h1>
         <p className="text-muted-foreground">
-          Explore tree locations, problem areas, and recommended planting zones
+          Исследуйте расположение деревьев, проблемные зоны и рекомендованные места посадки
         </p>
       </div>
       <MapInterface />

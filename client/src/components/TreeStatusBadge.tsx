@@ -11,22 +11,22 @@ interface TreeStatusBadgeProps {
 const statusConfig = {
   healthy: {
     icon: CheckCircle,
-    label: "Healthy",
+    label: "Здоровое",
     className: "bg-tree-healthy/10 text-tree-healthy border-tree-healthy/20 hover:bg-tree-healthy/20",
   },
   warning: {
     icon: AlertTriangle,
-    label: "Needs Attention",
+    label: "Требует внимания",
     className: "bg-tree-warning/10 text-tree-warning border-tree-warning/20 hover:bg-tree-warning/20",
   },
   danger: {
     icon: XCircle,
-    label: "Critical",
+    label: "Критическое",
     className: "bg-tree-danger/10 text-tree-danger border-tree-danger/20 hover:bg-tree-danger/20",
   },
   info: {
     icon: Info,
-    label: "Information",
+    label: "Информация",
     className: "bg-tree-info/10 text-tree-info border-tree-info/20 hover:bg-tree-info/20",
   },
 };

@@ -28,18 +28,22 @@ const categoryConfig = {
   photography: {
     icon: "📷",
     color: "bg-tree-info/10 text-tree-info border-tree-info/20",
+    label: "фотография",
   },
   planting: {
     icon: "🌱",
     color: "bg-tree-healthy/10 text-tree-healthy border-tree-healthy/20",
+    label: "посадка",
   },
   care: {
     icon: "🛡️", 
     color: "bg-tree-warning/10 text-tree-warning border-tree-warning/20",
+    label: "уход",
   },
   education: {
     icon: "📚",
     color: "bg-purple-100 text-purple-700 border-purple-200",
+    label: "обучение",
   },
 };
 
@@ -77,7 +81,7 @@ export default function ChallengeCard({ challenge, onJoin, onViewDetails }: Chal
             </h3>
             <div className="flex items-center gap-2 mt-1">
               <Badge variant="outline" className={category.color}>
-                {challenge.category}
+                {category.label}
               </Badge>
               <div className="flex items-center gap-1">
                 {[...Array(difficulty.stars)].map((_, i) => (
@@ -92,7 +96,7 @@ export default function ChallengeCard({ challenge, onJoin, onViewDetails }: Chal
             <Trophy className="w-4 h-4" />
             <span data-testid="text-challenge-points">{challenge.points}</span>
           </div>
-          <p className="text-xs text-muted-foreground">points</p>
+          <p className="text-xs text-muted-foreground">очков</p>
         </div>
       </div>
 
@@ -104,7 +108,7 @@ export default function ChallengeCard({ challenge, onJoin, onViewDetails }: Chal
       {/* Progress */}
       <div className="mb-4">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-sm font-medium">Progress</span>
+          <span className="text-sm font-medium">Прогресс</span>
           <span className="text-sm text-muted-foreground" data-testid="text-challenge-progress">
             {challenge.progress}/{challenge.maxProgress}
           </span>
@@ -139,7 +143,7 @@ export default function ChallengeCard({ challenge, onJoin, onViewDetails }: Chal
       <div className="flex gap-2">
         {isCompleted ? (
           <Badge className="flex-1 justify-center py-2 bg-tree-healthy text-white">
-            Completed ✓
+            Завершено ✓
           </Badge>
         ) : (
           <>
@@ -149,7 +153,7 @@ export default function ChallengeCard({ challenge, onJoin, onViewDetails }: Chal
               size="sm"
               data-testid="button-join-challenge"
             >
-              Join Challenge
+              Присоединиться
             </Button>
             <Button 
               variant="outline" 
@@ -157,7 +161,7 @@ export default function ChallengeCard({ challenge, onJoin, onViewDetails }: Chal
               size="sm"
               data-testid="button-challenge-details"
             >
-              Details
+              Подробности
             </Button>
           </>
         )}

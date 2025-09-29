@@ -11,11 +11,11 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { id: "home", label: "Home", icon: Home },
-  { id: "map", label: "Map", icon: Map },
-  { id: "analyze", label: "Analyze", icon: Camera },
-  { id: "challenges", label: "Challenges", icon: Trophy, badge: "3" },
-  { id: "profile", label: "Profile", icon: User },
+  { id: "home", label: "Главная", icon: Home },
+  { id: "map", label: "Карта", icon: Map },
+  { id: "analyze", label: "Анализ", icon: Camera },
+  { id: "challenges", label: "Челленджи", icon: Trophy, badge: "3" },
+  { id: "profile", label: "Профиль", icon: User },
 ];
 
 interface MobileBottomNavProps {
