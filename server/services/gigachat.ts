@@ -39,22 +39,63 @@ interface TreeAnalysisResult {
 }
 
 class GigaChatService {
-  private apiKey: string;
+  private authKey: string;
+  private clientId: string;
+  private scope: string;
+  private accessToken: string | null = null;
+  private tokenExpiry: number | null = null;
   private baseUrl = "https://gigachat.devices.sberbank.ru/api/v1";
+  private authUrl = "https://ngw.devices.sberbank.ru:9443/api/v2/oauth";
 
-  constructor(apiKey?: string) {
-    this.apiKey = apiKey || process.env.GIGACHAT_API_KEY || "";
+  constructor(authKey?: string, clientId?: string, scope?: string) {
+    this.authKey = authKey || process.env.GIGACHAT_AUTHORIZATION_KEY || "";
+    this.clientId = clientId || process.env.GIGACHAT_CLIENT_ID || "";
+    this.scope = scope || process.env.GIGACHAT_SCOPE || "GIGACHAT_API_PERS";
+  }
+
+  private async getAccessToken(): Promise<string> {
+    // Check if we have a valid token
+    if (this.accessToken && this.tokenExpiry && Date.now() < this.tokenExpiry) {
+      return this.accessToken;
+    }
+
+    if (!this.authKey || !this.clientId) {
+      throw new Error("GigaChat credentials не найдены. Проверьте GIGACHAT_AUTHORIZATION_KEY и GIGACHAT_CLIENT_ID.");
+    }
+
+    try {
+      const response = await fetch(this.authUrl, {
+        method: "POST",
+        headers: {
+          "Authorization": `Basic ${this.authKey}`,
+          "RqUID": this.clientId,
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: `scope=${this.scope}`,
+      });
+
+      if (!response.ok) {
+        throw new Error(`Ошибка аутентификации GigaChat: ${response.status} ${response.statusText}`);
+      }
+
+      const data = await response.json();
+      this.accessToken = data.access_token;
+      this.tokenExpiry = Date.now() + (data.expires_in * 1000) - 60000; // Subtract 1 minute for safety
+      
+      return this.accessToken!;
+    } catch (error) {
+      console.error("Ошибка получения токена GigaChat:", error);
+      throw error;
+    }
   }
 
   private async makeRequest(endpoint: string, payload: any, signal?: AbortSignal): Promise<any> {
-    if (!this.apiKey) {
-      throw new Error("GigaChat API key не найден. Пожалуйста, установите переменную окружения GIGACHAT_API_KEY.");
-    }
+    const token = await this.getAccessToken();
 
     const response = await fetch(`${this.baseUrl}${endpoint}`, {
       method: "POST",
       headers: {
-        "Authorization": `Bearer ${this.apiKey}`,
+        "Authorization": `Bearer ${token}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify(payload),

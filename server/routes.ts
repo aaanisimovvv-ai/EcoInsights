@@ -405,10 +405,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Health check
   app.get("/api/health", (req, res) => {
+    const hasAuth = !!process.env.GIGACHAT_AUTHORIZATION_KEY;
+    const hasClient = !!process.env.GIGACHAT_CLIENT_ID;
+    const hasScope = !!process.env.GIGACHAT_SCOPE;
+    
+    const gigachatStatus = (hasAuth && hasClient && hasScope) ? "configured" : "not configured";
+    
     res.json({ 
       status: "ok", 
       timestamp: new Date().toISOString(),
-      gigachat: process.env.GIGACHAT_API_KEY ? "configured" : "not configured"
+      gigachat: gigachatStatus
     });
   });
 
