@@ -41,7 +41,7 @@ export const trees = pgTable("trees", {
 // Tree photos table
 export const treePhotos = pgTable("tree_photos", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  treeId: varchar("tree_id").notNull().references(() => trees.id, { onDelete: "cascade" }),
+  treeId: varchar("tree_id").references(() => trees.id, { onDelete: "cascade" }), // Nullable - фото может быть загружено без привязки к дереву
   userId: varchar("user_id").notNull().references(() => users.id),
   photoUrl: text("photo_url").notNull(),
   description: text("description"),

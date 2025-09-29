@@ -245,6 +245,7 @@ export class MemStorage implements IStorage {
     const photo: TreePhoto = { 
       ...insertPhoto, 
       id, 
+      treeId: insertPhoto.treeId || null,
       description: insertPhoto.description || null,
       tags: insertPhoto.tags || null,
       createdAt: new Date() 
