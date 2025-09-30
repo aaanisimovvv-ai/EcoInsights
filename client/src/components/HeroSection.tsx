@@ -6,7 +6,7 @@ import heroImage from "@assets/stock_images/moscow_park_with_tre_62b9cfc3.jpg";
 // Основной hero-блок с фото
 export function HeroMain() {
   return (
-    <div className="relative h-[500px] overflow-hidden rounded-lg">
+    <div className="relative h-[400px] md:h-[500px] overflow-hidden rounded-lg">
       <img 
         src={heroImage} 
         alt="Московский парк с деревьями"
@@ -16,28 +16,30 @@ export function HeroMain() {
       
       {/* Hero Content */}
       <div className="absolute inset-0 flex items-center justify-center text-center text-white">
-        <div className="max-w-2xl px-4">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4" data-testid="text-hero-title">
+        <div className="max-w-2xl px-4 w-full">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4" data-testid="text-hero-title">
             Помогите городу стать зеленее
           </h1>
-          <p className="text-lg md:text-xl mb-8 text-white/90" data-testid="text-hero-subtitle">
+          <p className="text-base md:text-lg lg:text-xl mb-6 md:mb-8 text-white/90" data-testid="text-hero-subtitle">
             Загружайте фото деревьев, получайте советы ИИ и участвуйте в эко-челленджах
           </p>
           
           {/* Primary CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-primary hover:bg-tree-forest" data-testid="button-upload-photo">
+          <div className="flex flex-col gap-3 justify-center max-w-md mx-auto">
+            <Button size="lg" className="bg-primary hover:bg-tree-forest w-full" data-testid="button-upload-photo">
               <Camera className="w-5 h-5 mr-2" />
               Загрузить фото дерева
             </Button>
-            <Button size="lg" variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20" data-testid="button-open-map">
-              <Map className="w-5 h-5 mr-2" />
-              Открыть карту
-            </Button>
-            <Button size="lg" variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20" data-testid="button-join-challenges">
-              <Trophy className="w-5 h-5 mr-2" />
-              Присоединиться к челленджам
-            </Button>
+            <div className="flex gap-3">
+              <Button size="lg" variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20 flex-1" data-testid="button-open-map">
+                <Map className="w-5 h-5 mr-2" />
+                Карту
+              </Button>
+              <Button size="lg" variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20 flex-1" data-testid="button-join-challenges">
+                <Trophy className="w-5 h-5 mr-2" />
+                Челленджи
+              </Button>
+            </div>
           </div>
         </div>
       </div>

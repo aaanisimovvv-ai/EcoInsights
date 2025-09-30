@@ -45,14 +45,14 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <SidebarProvider style={style as React.CSSProperties}>
-          <div className="flex h-screen w-full">
+          <div className="flex h-screen w-full overflow-hidden">
             <AppSidebar isAdmin={true} />
-            <div className="flex flex-col flex-1">
+            <div className="flex flex-col flex-1 min-w-0">
               {/* Header */}
-              <header className="flex items-center justify-between p-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-                <div className="flex items-center gap-4">
-                  <SidebarTrigger data-testid="button-sidebar-toggle" />
-                  <div className="hidden md:block">
+              <header className="flex items-center justify-between p-3 md:p-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shrink-0">
+                <div className="flex items-center gap-2 md:gap-4 min-w-0">
+                  <SidebarTrigger data-testid="button-sidebar-toggle" className="shrink-0" />
+                  <div className="hidden md:block min-w-0">
                     <h1 className="text-lg font-semibold text-foreground">TreeLLM</h1>
                     <p className="text-sm text-muted-foreground">Портал мониторинга городских деревьев</p>
                   </div>
@@ -61,7 +61,7 @@ function App() {
               </header>
 
               {/* Main Content */}
-              <main className="flex-1 overflow-auto p-6 pb-20 md:pb-6">
+              <main className="flex-1 overflow-auto px-3 py-4 md:p-6 pb-20 md:pb-6">
                 <Router />
               </main>
             </div>

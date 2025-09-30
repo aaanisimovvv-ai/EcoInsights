@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Home, Map, Camera, Trophy, User } from "lucide-react";
@@ -7,32 +7,23 @@ interface NavItem {
   id: string;
   label: string;
   icon: React.ComponentType<{ className?: string }>;
+  url: string;
   badge?: string;
 }
 
 const navItems: NavItem[] = [
-  { id: "home", label: "Главная", icon: Home },
-  { id: "map", label: "Карта", icon: Map },
-  { id: "analyze", label: "Анализ", icon: Camera },
-  { id: "challenges", label: "Челленджи", icon: Trophy, badge: "3" },
-  { id: "profile", label: "Профиль", icon: User },
+  { id: "home", label: "Главная", icon: Home, url: "/" },
+  { id: "map", label: "Карта", icon: Map, url: "/map" },
+  { id: "analyze", label: "Анализ", icon: Camera, url: "/upload" },
+  { id: "challenges", label: "Челленджи", icon: Trophy, url: "/challenges", badge: "3" },
+  { id: "profile", label: "Профиль", icon: User, url: "/profile" },
 ];
 
-interface MobileBottomNavProps {
-  activeTab?: string;
-  onTabChange?: (tabId: string) => void;
-}
+export default function MobileBottomNav() {
+  const [location, setLocation] = useLocation();
 
-export default function MobileBottomNav({ 
-  activeTab = "home", 
-  onTabChange 
-}: MobileBottomNavProps) {
-  const [currentTab, setCurrentTab] = useState(activeTab);
-
-  const handleTabClick = (tabId: string) => {
-    setCurrentTab(tabId);
-    onTabChange?.(tabId);
-    console.log(`Bottom nav tab selected: ${tabId}`);
+  const handleNavClick = (url: string) => {
+    setLocation(url);
   };
 
   return (
@@ -40,7 +31,7 @@ export default function MobileBottomNav({
       <div className="flex items-center justify-around px-2 py-1">
         {navItems.map((item) => {
           const Icon = item.icon;
-          const isActive = currentTab === item.id;
+          const isActive = location === item.url;
           
           return (
             <Button
@@ -52,7 +43,7 @@ export default function MobileBottomNav({
                   ? "text-primary" 
                   : "text-muted-foreground hover:text-foreground"
               }`}
-              onClick={() => handleTabClick(item.id)}
+              onClick={() => handleNavClick(item.url)}
               data-testid={`mobile-nav-${item.id}`}
             >
               <div className="relative">

@@ -4,8 +4,8 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Send, Bot, User, Cpu, Leaf } from "lucide-react";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Send, User, Cpu, Leaf } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 
@@ -77,7 +77,6 @@ export default function HomepageChat() {
   const handleSendMessage = (message: string) => {
     if (!message.trim()) return;
 
-    // Add user message
     const userMessage: Message = {
       id: Date.now().toString(),
       type: "user",
@@ -89,7 +88,6 @@ export default function HomepageChat() {
     setMessages(prev => [...prev, userMessage]);
     setInputValue("");
     
-    // Send to API
     chatMutation.mutate({ message, mode: currentMode });
   };
 
@@ -104,7 +102,6 @@ export default function HomepageChat() {
 
   const handleModeChange = (mode: string) => {
     setCurrentMode(mode as ChatMode);
-    // Add mode switch message
     const switchMessage: Message = {
       id: Date.now().toString(),
       type: "bot",
@@ -137,53 +134,54 @@ export default function HomepageChat() {
   const ModeIcon = currentModeInfo.icon;
 
   return (
-    <Card className="w-full max-w-4xl mx-auto">
+    <Card className="w-full max-w-4xl mx-auto overflow-hidden">
       {/* Chat Header with Mode Selector */}
-      <div className="p-4 border-b">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-3">
-            <div className={`w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center`}>
-              <ModeIcon className={`w-5 h-5 ${currentModeInfo.color}`} />
+      <div className="p-3 md:p-4 border-b">
+        <div className="flex items-center justify-between mb-3 md:mb-4 gap-2">
+          <div className="flex items-center gap-2 md:gap-3 min-w-0 flex-1">
+            <div className={`w-8 h-8 md:w-10 md:h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0`}>
+              <ModeIcon className={`w-4 h-4 md:w-5 md:h-5 ${currentModeInfo.color}`} />
             </div>
-            <div>
-              <h3 className="font-semibold" data-testid="text-homepage-chat-title">
+            <div className="min-w-0 flex-1">
+              <h3 className="font-semibold text-sm md:text-base truncate" data-testid="text-homepage-chat-title">
                 {currentModeInfo.title}
               </h3>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-xs md:text-sm text-muted-foreground truncate">
                 {currentModeInfo.description}
               </p>
             </div>
           </div>
-          <Badge variant="outline" className={currentMode === "professional" ? "bg-primary/10 text-primary" : "bg-tree-healthy/10 text-tree-healthy"}>
-            {currentMode === "professional" ? "Профессионал" : "Помощник"}
+          <Badge variant="outline" className={`shrink-0 text-xs ${currentMode === "professional" ? "bg-primary/10 text-primary" : "bg-tree-healthy/10 text-tree-healthy"}`}>
+            {currentMode === "professional" ? "Проф" : "Помощ"}
           </Badge>
         </div>
         
         {/* Mode Tabs */}
         <Tabs value={currentMode} onValueChange={handleModeChange} className="w-full">
           <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="general" data-testid="tab-general-mode" className="flex items-center gap-2">
-              <Leaf className="w-4 h-4" />
-              Помощник
+            <TabsTrigger value="general" data-testid="tab-general-mode" className="flex items-center gap-1.5 md:gap-2 text-xs md:text-sm">
+              <Leaf className="w-3.5 h-3.5 md:w-4 md:h-4" />
+              <span className="hidden sm:inline">Помощник</span>
+              <span className="sm:hidden">Общий</span>
             </TabsTrigger>
-            <TabsTrigger value="professional" data-testid="tab-professional-mode" className="flex items-center gap-2">
-              <Cpu className="w-4 h-4" />
-              Профессионал
+            <TabsTrigger value="professional" data-testid="tab-professional-mode" className="flex items-center gap-1.5 md:gap-2 text-xs md:text-sm">
+              <Cpu className="w-3.5 h-3.5 md:w-4 md:h-4" />
+              <span className="hidden sm:inline">Профессионал</span>
+              <span className="sm:hidden">Проф</span>
             </TabsTrigger>
           </TabsList>
         </Tabs>
-      </div>
-
-      <div className="flex h-[400px]">
-        {/* Quick Questions Sidebar */}
-        <div className="w-64 p-4 border-r flex-shrink-0" data-testid="sidebar-quick-questions">
-          <h4 className="font-medium mb-3 text-sm">Быстрые вопросы</h4>
-          <div className="space-y-2">
+        
+        {/* Quick Questions - Mobile Horizontal Scroll */}
+        <div className="mt-3 md:hidden" data-testid="mobile-quick-questions">
+          <h4 className="font-medium mb-2 text-xs">Быстрые вопросы</h4>
+          <div className="flex gap-2 overflow-x-auto pb-2 -mx-3 px-3 scrollbar-hide">
             {quickQuestions.map((question, index) => (
               <Button
                 key={index}
-                variant="ghost"
-                className="w-full text-left h-auto p-2 text-xs justify-start"
+                variant="outline"
+                size="sm"
+                className="text-xs whitespace-nowrap shrink-0"
                 onClick={() => handleQuickQuestion(question)}
                 data-testid={`button-quick-question-${currentMode}-${index}`}
               >
@@ -192,16 +190,36 @@ export default function HomepageChat() {
             ))}
           </div>
         </div>
+      </div>
+
+      <div className="flex h-[350px] md:h-[400px]">
+        {/* Quick Questions Sidebar - Desktop Only */}
+        <div className="hidden md:block w-56 lg:w-64 p-4 border-r flex-shrink-0" data-testid="sidebar-quick-questions">
+          <h4 className="font-medium mb-3 text-sm">Быстрые вопросы</h4>
+          <div className="space-y-2">
+            {quickQuestions.map((question, index) => (
+              <Button
+                key={index}
+                variant="ghost"
+                className="w-full text-left h-auto p-2 text-xs justify-start"
+                onClick={() => handleQuickQuestion(question)}
+                data-testid={`button-quick-question-desktop-${currentMode}-${index}`}
+              >
+                {question}
+              </Button>
+            ))}
+          </div>
+        </div>
 
         {/* Main Chat Area */}
-        <div className="flex-1 flex flex-col">
+        <div className="flex-1 flex flex-col min-w-0">
           {/* Messages */}
-          <ScrollArea className="flex-1 p-4">
+          <ScrollArea className="flex-1 p-3 md:p-4">
             <div className="space-y-3">
               {messages.length === 0 && (
                 <div className="text-center text-muted-foreground py-8">
-                  <ModeIcon className={`w-12 h-12 mx-auto mb-4 ${currentModeInfo.color}`} />
-                  <p>Выберите режим и задайте вопрос о деревьях</p>
+                  <ModeIcon className={`w-10 h-10 md:w-12 md:h-12 mx-auto mb-4 ${currentModeInfo.color}`} />
+                  <p className="text-sm md:text-base">Выберите режим и задайте вопрос о деревьях</p>
                 </div>
               )}
               
@@ -225,12 +243,12 @@ export default function HomepageChat() {
                       )}
                     </div>
                     
-                    <div className={`rounded-lg p-3 text-sm ${
+                    <div className={`rounded-lg p-2.5 md:p-3 text-xs md:text-sm ${
                       message.type === "user"
                         ? "bg-primary text-primary-foreground"
                         : "bg-muted"
                     }`} data-testid={`message-${message.type}-${message.id}`}>
-                      <p>{message.content}</p>
+                      <p className="break-words">{message.content}</p>
                       <p className="text-xs opacity-70 mt-1">
                         {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </p>
@@ -262,7 +280,7 @@ export default function HomepageChat() {
           </ScrollArea>
 
           {/* Input Area */}
-          <div className="p-4 border-t">
+          <div className="p-3 md:p-4 border-t">
             <form onSubmit={handleSubmit} className="flex gap-2">
               <Input
                 value={inputValue}
@@ -278,6 +296,7 @@ export default function HomepageChat() {
                 size="sm" 
                 disabled={!inputValue.trim() || chatMutation.isPending} 
                 data-testid="button-send-chat"
+                className="shrink-0"
               >
                 <Send className="w-4 h-4" />
               </Button>
